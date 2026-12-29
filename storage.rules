@@ -1,0 +1,84 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'idaistores43@gmail.com';
+    }
+
+    function isImage() {
+      return request.resource.contentType.matches('image/.*');
+    }
+
+    function isAllowedReceipt() {
+      return request.resource.contentType.matches('image/.*')
+        || request.resource.contentType == 'application/pdf';
+    }
+
+    function isAllowedChatAttachment() {
+      return request.resource.contentType.matches('image/.*')
+        || request.resource.contentType.matches('audio/.*')
+        || request.resource.contentType == 'application/pdf'
+        || request.resource.contentType.matches('text/.*')
+        || request.resource.contentType.matches('application/(vnd\\.|msword|octet-stream).*');
+    }
+
+    // Product photos (publicly readable for website visitors; owner-only upload/delete)
+    match /products/{storeSlug}/{allPaths=**} {
+      allow read: if true;
+      allow create, update: if isOwner()
+        && isImage()
+        && request.resource.size <= 8 * 1024 * 1024;
+      allow delete: if isOwner();
+    }
+
+    // Promotional offer posters (publicly readable; owner-only upload/delete)
+    match /offers/{storeSlug}/{allPaths=**} {
+      allow read: if true;
+      allow create, update: if isOwner()
+        && isImage()
+        && request.resource.size <= 8 * 1024 * 1024;
+      allow delete: if isOwner();
+    }
+
+    // Store logo & branding images (publicly readable; owner-only upload/delete)
+    match /branding/{storeSlug}/{allPaths=**} {
+      allow read: if true;
+      allow create, update: if isOwner()
+        && isImage()
+        && request.resource.size <= 5 * 1024 * 1024;
+      allow delete: if isOwner();
+    }
+
+    // Bank transfer payment screenshots / PDF receipts
+    // Website customers can upload receipts (create-only); only owner can list/delete
+    match /receipts/{storeSlug}/{allPaths=**} {
+      allow list: if isOwner();
+      allow get: if isOwner();
+      allow create: if isAllowedReceipt()
+        && request.resource.size <= 5 * 1024 * 1024;
+      allow update, delete: if isOwner();
+    }
+
+    // Live chat images, voice notes & documents
+    // Download URLs are tokenized; listing is owner-only
+    match /chats/{storeSlug}/{allPaths=**} {
+      allow list: if isOwner();
+      allow get: if isOwner();
+      allow create: if isAllowedChatAttachment()
+        && request.resource.size <= 8 * 1024 * 1024;
+      allow update, delete: if isOwner();
+    }
+
+    // Default deny everything else
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

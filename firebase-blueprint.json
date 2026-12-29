@@ -1,0 +1,1954 @@
+{
+  "entities": {
+    "CustomerLicense": {
+      "title": "Customer License",
+      "description": "Registered customer email license controlling commercial software access, plan tier, and expiry.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Normalized lowercase customer email authorized to sign in and use the software.",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Full name of the licensed customer.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "businessName": {
+          "type": "string",
+          "description": "Shop or company name associated with this license.",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "description": "Customer phone or WhatsApp contact number.",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "plan": {
+          "type": "string",
+          "description": "Subscription or license plan tier.",
+          "enum": ["starter", "pro", "enterprise", "lifetime"]
+        },
+        "status": {
+          "type": "string",
+          "description": "Activation status of the customer license.",
+          "enum": ["active", "suspended"]
+        },
+        "expiresAt": {
+          "type": "string",
+          "description": "ISO date (YYYY-MM-DD) when license expires, or empty string for lifetime license.",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "maxDevices": {
+          "type": "integer",
+          "description": "Maximum allowed simultaneous devices/workstations."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Internal admin billing or sale notes.",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "accountType": {
+          "type": "string",
+          "description": "Registered ID type: main business owner ID or time-limited staff user ID under a main ID.",
+          "enum": ["main", "user"]
+        },
+        "parentMainEmail": {
+          "type": "string",
+          "description": "Normalized lowercase Google email of the parent Main ID business (used when accountType is user).",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "roleLabel": {
+          "type": "string",
+          "description": "Optional role label for a registered staff user ID (e.g. Salesman, Cashier, Manager).",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "parentStatus": {
+          "type": "string",
+          "description": "Owner-synced activation status of the linked parent Main ID.",
+          "enum": ["active", "suspended"]
+        },
+        "parentExpiresAt": {
+          "type": "string",
+          "description": "Owner-synced ISO expiry date (YYYY-MM-DD) of the linked parent Main ID, or empty for lifetime.",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "registeredByEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Admin email that registered or updated this license.",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "email",
+        "customerName",
+        "businessName",
+        "plan",
+        "status",
+        "expiresAt",
+        "maxDevices",
+        "registeredByEmail",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserSessionRecord": {
+      "title": "User Session Record",
+      "description": "Verified Firebase user profile tracking last activation login.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Lowercase verified user email.",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "licenseId": {
+          "type": "string",
+          "description": "Matched license document ID if licensed.",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "description": "ISO timestamp string of latest verified sign-in.",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "businessId": {
+          "type": "string",
+          "description": "Generated unique Business ID code (e.g. MBS-1024).",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "businessName": {
+          "type": "string",
+          "description": "Customer or demo business name created during onboarding.",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "ownerName": {
+          "type": "string",
+          "description": "Business owner full name entered during onboarding.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "description": "Verified or registered contact/WhatsApp number.",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "setupCompleted": {
+          "type": "boolean",
+          "description": "True once the user completes their first-time Business ID setup."
+        },
+        "accountType": {
+          "type": "string",
+          "description": "Account access mode.",
+          "enum": ["owner", "customer", "demo"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "licenseId",
+        "lastLoginAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DemoTrialRecord": {
+      "title": "Demo Trial Record",
+      "description": "Time-limited commercial demo trial (3 or 7 days) bound to a verified user UID and server timestamp.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the demo user.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Normalized email of the demo user.",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name of the demo user.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "businessId": {
+          "type": "string",
+          "description": "Generated Business ID for the demo workspace.",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "businessName": {
+          "type": "string",
+          "description": "Business name entered by the demo user.",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "ownerName": {
+          "type": "string",
+          "description": "Owner name entered by the demo user.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "description": "Contact number entered by the demo user.",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "durationDays": {
+          "type": "integer",
+          "description": "Allowed trial length in days (e.g. 3 or 7)."
+        },
+        "status": {
+          "type": "string",
+          "description": "Demo status controlled by admin.",
+          "enum": ["active", "revoked"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-authoritative trial start timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "durationDays",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LicensingSupportConfig": {
+      "title": "Licensing Support Config",
+      "description": "Seller contact information and demo trial length shown to prospective customers.",
+      "type": "object",
+      "properties": {
+        "supportName": {
+          "type": "string",
+          "description": "Vendor/owner support contact name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "supportWhatsApp": {
+          "type": "string",
+          "description": "Seller WhatsApp number for license activation requests.",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "supportEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Seller support email.",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "pricingNote": {
+          "type": "string",
+          "description": "Short message shown on the activation gate.",
+          "minLength": 0,
+          "maxLength": 400
+        },
+        "demoDurationDays": {
+          "type": "integer",
+          "description": "Default free demo trial duration in days (3 or 7)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "supportName",
+        "supportWhatsApp",
+        "supportEmail",
+        "pricingNote",
+        "updatedAt"
+      ]
+    },
+    "MarketPageConfig": {
+      "title": "MBS Market Main Page Config",
+      "description": "Editable landing page copy, announcement text, auto-slide timing, and sliding showcase banner items for the /market storefront hub.",
+      "type": "object",
+      "properties": {
+        "configKey": {
+          "type": "string",
+          "description": "Fixed identifier equal to marketPage.",
+          "enum": ["marketPage"]
+        },
+        "kicker": {
+          "type": "string",
+          "description": "Small uppercase editorial eyebrow label.",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "headline": {
+          "type": "string",
+          "description": "Main hero headline on /market.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Supporting hero subtitle below headline.",
+          "minLength": 0,
+          "maxLength": 400
+        },
+        "promoBanner": {
+          "type": "string",
+          "description": "Top announcement bar text on /market.",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "featuredSectionTitle": {
+          "type": "string",
+          "description": "Catalog section heading.",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "autoSlideSeconds": {
+          "type": "integer",
+          "description": "Auto-advance interval in seconds (0 disables auto-slide)."
+        },
+        "slides": {
+          "type": "array",
+          "description": "Bounded list of 1 to 6 sliding banner objects with title, subtitle, tag, ctaLabel, filterGroup, and imageUrl."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "configKey",
+        "kicker",
+        "headline",
+        "subtitle",
+        "promoBanner",
+        "featuredSectionTitle",
+        "autoSlideSeconds",
+        "slides",
+        "updatedAt"
+      ]
+    },
+    "WorkspaceSnapshot": {
+      "title": "Workspace Snapshot",
+      "description": "Cloud auto-saved copy of a verified business workspace bound strictly to the owning user UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owning Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Lowercase verified user email.",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "accountType": {
+          "type": "string",
+          "description": "Workspace isolation tier.",
+          "enum": ["owner", "customer", "demo"]
+        },
+        "payload": {
+          "type": "string",
+          "description": "Serialized workspace JSON snapshot (within 900KB limit).",
+          "minLength": 2,
+          "maxLength": 900000
+        },
+        "clientUpdatedAt": {
+          "type": "integer",
+          "description": "Client epoch timestamp in milliseconds of the latest save."
+        },
+        "staffEmails": {
+          "type": "array",
+          "description": "Bounded list of normalized lowercase staff emails authorized to read this workspace."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "accountType",
+        "payload",
+        "clientUpdatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StaffLink": {
+      "title": "Staff Access Link",
+      "description": "Links a registered staff user's verified Google email to a Main Owner's workspace with strict role, firm, business unit, and godown limits.",
+      "type": "object",
+      "properties": {
+        "linkId": {
+          "type": "string",
+          "description": "Deterministic link document ID.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "mainOwnerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the Main Owner workspace.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "mainOwnerEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Lowercase verified email of the Main Owner.",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "mainBusinessName": {
+          "type": "string",
+          "description": "Main business display name.",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "bizId": {
+          "type": "string",
+          "description": "Primary business profile ID within the Main Owner workspace.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "staffName": {
+          "type": "string",
+          "description": "Display name of the staff user.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "staffEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Normalized lowercase Google email of the staff user.",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "userId": {
+          "type": "string",
+          "description": "Staff counter/operator user ID code.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "phone": {
+          "type": "string",
+          "description": "Staff mobile phone number.",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "roleId": {
+          "type": "string",
+          "description": "Assigned role ID from built-in or Manage Custom Roles.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "roleName": {
+          "type": "string",
+          "description": "Assigned role display name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "firmMode": {
+          "type": "string",
+          "description": "Firm restriction mode.",
+          "enum": ["all", "specific"]
+        },
+        "allowedFirmIdsCsv": {
+          "type": "string",
+          "description": "Comma-separated allowed firm IDs when firmMode is specific.",
+          "minLength": 0,
+          "maxLength": 800
+        },
+        "businessMode": {
+          "type": "string",
+          "description": "Business unit restriction mode.",
+          "enum": ["all", "specific"]
+        },
+        "allowedBusinessUnitsCsv": {
+          "type": "string",
+          "description": "Comma-separated allowed business unit tags when businessMode is specific.",
+          "minLength": 0,
+          "maxLength": 400
+        },
+        "allowedBizMode": {
+          "type": "string",
+          "description": "Company restriction mode.",
+          "enum": ["all", "specific"]
+        },
+        "allowedBizIdsCsv": {
+          "type": "string",
+          "description": "Comma-separated allowed business profile IDs.",
+          "minLength": 0,
+          "maxLength": 400
+        },
+        "godownMode": {
+          "type": "string",
+          "description": "Godown restriction mode.",
+          "enum": ["all", "specific"]
+        },
+        "godownsCsv": {
+          "type": "string",
+          "description": "Comma-separated allowed godown names.",
+          "minLength": 0,
+          "maxLength": 800
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether staff access is currently enabled."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "linkId",
+        "mainOwnerUid",
+        "mainOwnerEmail",
+        "mainBusinessName",
+        "bizId",
+        "staffName",
+        "staffEmail",
+        "userId",
+        "phone",
+        "roleId",
+        "roleName",
+        "firmMode",
+        "allowedFirmIdsCsv",
+        "businessMode",
+        "allowedBusinessUnitsCsv",
+        "allowedBizMode",
+        "allowedBizIdsCsv",
+        "godownMode",
+        "godownsCsv",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StaffSyncEvent": {
+      "title": "Staff Sync Event",
+      "description": "Signed incremental business delta event submitted by an authorized staff user for merging into Main Owner's database.",
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "description": "Unique event identifier.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "mainOwnerUid": {
+          "type": "string",
+          "description": "Main Owner UID owning the workspace.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "staffUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the staff author.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "staffEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Normalized email of the staff author.",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "staffUserId": {
+          "type": "string",
+          "description": "Configured staff operator ID.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "staffName": {
+          "type": "string",
+          "description": "Configured staff operator display name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "bizId": {
+          "type": "string",
+          "description": "Target business profile ID within owner workspace.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "kind": {
+          "type": "string",
+          "description": "Sync event payload format.",
+          "enum": ["biz_delta"]
+        },
+        "payloadJson": {
+          "type": "string",
+          "description": "Bounded delta payload upserts/deletes/balance adjustments.",
+          "minLength": 2,
+          "maxLength": 120000
+        },
+        "status": {
+          "type": "string",
+          "description": "Sync processing state.",
+          "enum": ["pending", "applied"]
+        },
+        "clientCreatedAt": {
+          "type": "integer",
+          "description": "Client creation epoch milliseconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "eventId",
+        "mainOwnerUid",
+        "staffUid",
+        "staffEmail",
+        "staffUserId",
+        "staffName",
+        "bizId",
+        "kind",
+        "payloadJson",
+        "status",
+        "clientCreatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicStoreDoc": {
+      "title": "Public Online Store",
+      "description": "Published online storefront configuration, delivery charges, and public contact info accessible at /store/{storeSlug}.",
+      "type": "object",
+      "properties": {
+        "storeSlug": {
+          "type": "string",
+          "description": "Unique URL-safe storefront slug matching document ID.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the store owner.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "bizId": {
+          "type": "string",
+          "description": "Business profile ID in owner workspace.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "currency": {
+          "type": "string",
+          "description": "Display currency code or symbol.",
+          "minLength": 1,
+          "maxLength": 12
+        },
+        "storeName": {
+          "type": "string",
+          "description": "Public storefront display name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "description": "Short store tagline or description.",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "address": {
+          "type": "string",
+          "description": "Shop or pickup address.",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "gstNumber": {
+          "type": "string",
+          "description": "Optional tax/GST number.",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "phone": {
+          "type": "string",
+          "description": "Store contact/WhatsApp number.",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "email": {
+          "type": "string",
+          "description": "Store contact email.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "logo": {
+          "type": "string",
+          "description": "Compact logo URL or small data URI.",
+          "minLength": 0,
+          "maxLength": 60000
+        },
+        "deliveryChargesEnabled": {
+          "type": "boolean",
+          "description": "Whether delivery charges apply."
+        },
+        "deliveryCharge": {
+          "type": "number",
+          "description": "Standard home delivery charge."
+        },
+        "freeDeliveryMinOrder": {
+          "type": "number",
+          "description": "Order subtotal threshold for free delivery (0 = none)."
+        },
+        "allowPickupNoDelivery": {
+          "type": "boolean",
+          "description": "Whether counter pickup is offered with zero delivery charge."
+        },
+        "deliveryNote": {
+          "type": "string",
+          "description": "Short delivery timing or policy note.",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "followerCount": {
+          "type": "integer",
+          "description": "Cached count of active store followers."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the storefront is live."
+        },
+        "onlineBanks": {
+          "type": "array",
+          "description": "Optional store-selected bank accounts (bankId, name, accountOwner, accountNumber, iban, qrUrl, notes) displayed at checkout when Bank Transfer is selected."
+        },
+        "customWebsiteUrl": {
+          "type": "string",
+          "description": "Optional custom external website URL linked to this store (e.g. https://idaistores43.onrender.com).",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "marketConnected": {
+          "type": "boolean",
+          "description": "Whether this store is listed on the shared MBS Market directory."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "storeSlug",
+        "ownerUid",
+        "bizId",
+        "currency",
+        "storeName",
+        "description",
+        "address",
+        "gstNumber",
+        "phone",
+        "email",
+        "logo",
+        "deliveryChargesEnabled",
+        "deliveryCharge",
+        "freeDeliveryMinOrder",
+        "allowPickupNoDelivery",
+        "deliveryNote",
+        "followerCount",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicStoreItem": {
+      "title": "Public Store Catalog Item",
+      "description": "Published product or service displayed on a public storefront.",
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "description": "Catalog item ID matching document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storeSlug": {
+          "type": "string",
+          "description": "Parent store slug.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "description": "Item display name.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "code": {
+          "type": "string",
+          "description": "SKU or item code.",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "categoryName": {
+          "type": "string",
+          "description": "Display category label.",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "unit": {
+          "type": "string",
+          "description": "Unit short code.",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "price": {
+          "type": "number",
+          "description": "Online store price."
+        },
+        "inStock": {
+          "type": "boolean",
+          "description": "In stock availability flag."
+        },
+        "stockQty": {
+          "type": "number",
+          "description": "Optional current available stock quantity synced from software inventory."
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "Public visibility toggle."
+        },
+        "image": {
+          "type": "string",
+          "description": "Compact item thumbnail URL or data URI.",
+          "minLength": 0,
+          "maxLength": 40000
+        },
+        "itemType": {
+          "type": "string",
+          "description": "Whether this listing is a physical product or a business service.",
+          "enum": ["product", "service"]
+        },
+        "serviceGroup": {
+          "type": "string",
+          "description": "Service directory group such as Travel Agency, Printing Press, Pharmacy, Pizza Shop, Restaurant, or Custom Service.",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "wholesalePrice": {
+          "type": "number",
+          "description": "Optional wholesale/reseller price shown to approved Wholesale ID buyers."
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional product description and benefits.",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "showDescriptionOnOnlineStore": {
+          "type": "boolean",
+          "description": "Whether the product description is displayed publicly on the Online Store."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "itemId",
+        "storeSlug",
+        "name",
+        "code",
+        "categoryName",
+        "unit",
+        "price",
+        "inStock",
+        "visible",
+        "image",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicStoreNotification": {
+      "title": "Public Store Follower Notification",
+      "description": "New product announcement broadcast to store followers.",
+      "type": "object",
+      "properties": {
+        "notifId": {
+          "type": "string",
+          "description": "Notification ID matching document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storeSlug": {
+          "type": "string",
+          "description": "Parent store slug.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "type": {
+          "type": "string",
+          "description": "Alert category.",
+          "enum": ["new_product", "announcement"]
+        },
+        "productId": {
+          "type": "string",
+          "description": "Related catalog item ID.",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "productName": {
+          "type": "string",
+          "description": "Uploaded product name.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "productPrice": {
+          "type": "number",
+          "description": "Product store price."
+        },
+        "productImage": {
+          "type": "string",
+          "description": "Compact product thumbnail.",
+          "minLength": 0,
+          "maxLength": 30000
+        },
+        "categoryName": {
+          "type": "string",
+          "description": "Product category label.",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "description": "Notification headline.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "message": {
+          "type": "string",
+          "description": "Notification body text.",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "sentAt": {
+          "type": "string",
+          "description": "Display date/time string.",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "date": {
+          "type": "string",
+          "description": "ISO date string.",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "followerCount": {
+          "type": "integer",
+          "description": "Follower count snapshot at send time."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether visible on public storefront feed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "notifId",
+        "storeSlug",
+        "type",
+        "productId",
+        "productName",
+        "productPrice",
+        "productImage",
+        "categoryName",
+        "title",
+        "message",
+        "sentAt",
+        "date",
+        "followerCount",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicStoreOrder": {
+      "title": "Public Store Customer Order",
+      "description": "Customer order placed on a public storefront; PII readable only by the store owner.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "description": "Order ID matching document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storeSlug": {
+          "type": "string",
+          "description": "Target store slug.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "orderNo": {
+          "type": "string",
+          "description": "Human-friendly order number.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "orderRefId": {
+          "type": "string",
+          "description": "Reference order code.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "placedAt": {
+          "type": "string",
+          "description": "Formatted order timestamp.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "date": {
+          "type": "string",
+          "description": "ISO date YYYY-MM-DD.",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "status": {
+          "type": "string",
+          "description": "Order fulfillment status.",
+          "enum": ["Open", "Delivered", "Cancelled"]
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Customer full name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "description": "Customer mobile or WhatsApp number.",
+          "minLength": 3,
+          "maxLength": 40
+        },
+        "address": {
+          "type": "string",
+          "description": "Delivery address or pickup note.",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "deliveryType": {
+          "type": "string",
+          "description": "Home delivery vs counter pickup.",
+          "enum": ["delivery", "pickup"]
+        },
+        "firmId": {
+          "type": "string",
+          "description": "Selected branch or firm ID.",
+          "minLength": 0,
+          "maxLength": 64
+        },
+        "firmName": {
+          "type": "string",
+          "description": "Selected branch or firm name.",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list of ordered item line objects."
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Items subtotal."
+        },
+        "discount": {
+          "type": "number",
+          "description": "Order discount."
+        },
+        "otherCharges": {
+          "type": "number",
+          "description": "Delivery charges applied."
+        },
+        "total": {
+          "type": "number",
+          "description": "Order grand total."
+        },
+        "convertedToSale": {
+          "type": "boolean",
+          "description": "True when converted into a sale invoice."
+        },
+        "convertedInvNo": {
+          "type": "string",
+          "description": "Linked sale invoice number.",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "customerEmail": {
+          "type": "string",
+          "description": "Optional signed-in Google email of the customer.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "customerUid": {
+          "type": "string",
+          "description": "Optional Firebase Auth UID of the signed-in customer.",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "customerType": {
+          "type": "string",
+          "description": "Buyer tier at order time.",
+          "enum": ["retail", "wholesale"]
+        },
+        "wholesaleId": {
+          "type": "string",
+          "description": "Optional Wholesale / Reseller ID if placed under a wholesale account.",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Payment method selected by the buyer at online checkout.",
+          "enum": ["cod", "bank_transfer"]
+        },
+        "paymentBankId": {
+          "type": "string",
+          "description": "Selected store bank account ID when paying via Bank Transfer.",
+          "minLength": 0,
+          "maxLength": 64
+        },
+        "paymentBankName": {
+          "type": "string",
+          "description": "Selected store bank name.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "paymentBankTitle": {
+          "type": "string",
+          "description": "Selected store bank account owner or title.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "paymentBankAccountNo": {
+          "type": "string",
+          "description": "Selected store bank account number.",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "paymentBankIban": {
+          "type": "string",
+          "description": "Selected store bank IBAN.",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "paymentRef": {
+          "type": "string",
+          "description": "Optional transaction or transfer reference note entered by the customer.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "paymentSlip": {
+          "type": "string",
+          "description": "Optional compressed payment slip or bank transfer screenshot data URI.",
+          "minLength": 0,
+          "maxLength": 85000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "orderId",
+        "storeSlug",
+        "orderNo",
+        "orderRefId",
+        "placedAt",
+        "date",
+        "status",
+        "customerName",
+        "phone",
+        "address",
+        "deliveryType",
+        "firmId",
+        "firmName",
+        "items",
+        "subtotal",
+        "discount",
+        "otherCharges",
+        "total",
+        "convertedToSale",
+        "convertedInvNo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicStoreFollower": {
+      "title": "Public Store Follower",
+      "description": "Customer subscribed to new product alerts for a store; PII readable only by the store owner.",
+      "type": "object",
+      "properties": {
+        "followerId": {
+          "type": "string",
+          "description": "Follower document ID matching path ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storeSlug": {
+          "type": "string",
+          "description": "Followed store slug.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "description": "Follower name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "description": "Follower WhatsApp or mobile number.",
+          "minLength": 3,
+          "maxLength": 40
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional follower email.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "followedAt": {
+          "type": "string",
+          "description": "Display follow timestamp.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "date": {
+          "type": "string",
+          "description": "ISO date YYYY-MM-DD.",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "notifyWhatsApp": {
+          "type": "boolean",
+          "description": "Opt-in for WhatsApp product alerts."
+        },
+        "notifyBrowser": {
+          "type": "boolean",
+          "description": "Opt-in for browser/storefront alerts."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether subscription is active."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "followerId",
+        "storeSlug",
+        "name",
+        "phone",
+        "email",
+        "followedAt",
+        "date",
+        "notifyWhatsApp",
+        "notifyBrowser",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PrimaryStorePointer": {
+      "title": "Primary Store Pointer",
+      "description": "Non-PII directory pointer identifying the featured public Online Store displayed on the login page for unauthenticated customer ordering.",
+      "type": "object",
+      "properties": {
+        "docId": {
+          "type": "string",
+          "description": "Fixed directory key (featuredStore).",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storeSlug": {
+          "type": "string",
+          "description": "Public storefront slug to open from login page.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storeName": {
+          "type": "string",
+          "description": "Public display name of the featured store.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "ownerUid": {
+          "type": "string",
+          "description": "UID of the store owner managing this directory entry.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the featured storefront link is enabled on the login page."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "docId",
+        "storeSlug",
+        "storeName",
+        "ownerUid",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MarketCustomer": {
+      "title": "MBS Market Customer & Wholesale Reseller Profile",
+      "description": "Registered Google-authenticated customer profile (Name, Email, Mobile) and optional Wholesale/Reseller ID managed by Main Owner.",
+      "type": "object",
+      "properties": {
+        "customerId": {
+          "type": "string",
+          "description": "Document ID matching path variable.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "description": "Verified Google Firebase Auth UID (empty only when pre-registered by owner).",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Normalized lowercase Google email.",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "name": {
+          "type": "string",
+          "description": "Customer full name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "mobile": {
+          "type": "string",
+          "description": "Customer mobile or WhatsApp number.",
+          "minLength": 5,
+          "maxLength": 40
+        },
+        "accountType": {
+          "type": "string",
+          "description": "Retail customer vs Wholesale purchaser / reseller.",
+          "enum": ["retail", "wholesale"]
+        },
+        "wholesaleId": {
+          "type": "string",
+          "description": "Assigned Wholesale / Reseller ID (e.g. WHS-1042).",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "wholesaleStatus": {
+          "type": "string",
+          "description": "Approval state of wholesale / reseller pricing access.",
+          "enum": ["none", "pending", "approved", "suspended"]
+        },
+        "wholesaleDiscountPct": {
+          "type": "number",
+          "description": "Optional wholesale discount percentage (0-80) granted by Main Owner."
+        },
+        "shopName": {
+          "type": "string",
+          "description": "Optional shop or reseller business name.",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "city": {
+          "type": "string",
+          "description": "Customer or reseller city.",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "address": {
+          "type": "string",
+          "description": "Default delivery address.",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "notes": {
+          "type": "string",
+          "description": "Main Owner admin notes.",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "description": "Latest sign-in ISO timestamp.",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "totalOrders": {
+          "type": "integer",
+          "description": "Count of orders placed from MBS Market."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "customerId",
+        "uid",
+        "email",
+        "name",
+        "mobile",
+        "accountType",
+        "wholesaleId",
+        "wholesaleStatus",
+        "wholesaleDiscountPct",
+        "shopName",
+        "city",
+        "address",
+        "notes",
+        "lastLoginAt",
+        "totalOrders",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SoftwareGuideConfig": {
+      "title": "SoftwareGuideConfig",
+      "description": "Editable public software marketing & customer guide page content stored in appConfig/softwareGuide and managed by owner admin.",
+      "type": "object",
+      "properties": {
+        "configKey": { "type": "string", "enum": ["softwareGuide"] },
+        "eyebrow": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "headline": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "subtitle": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "ctaPrimaryLabel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "ctaSecondaryLabel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "highlightsTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "highlightsSubtitle": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "modulesSectionTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "modulesSectionSubtitle": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "guideSectionTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "guideSectionSubtitle": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "faqSectionTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "bottomCtaTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "bottomCtaSubtitle": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "supportPhone": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "supportWhatsApp": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "supportEmail": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "demoNote": { "type": "string", "minLength": 0, "maxLength": 240 },
+        "madeInLabel": { "type": "string", "minLength": 0, "maxLength": 60 },
+        "socialFacebook": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "socialInstagram": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "socialLinkedIn": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "socialX": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "modules": {
+          "type": "array",
+          "description": "1 to 20 software module entries with category, title, summary, and highlights."
+        },
+        "steps": {
+          "type": "array",
+          "description": "1 to 8 step-by-step customer & seller guide entries."
+        },
+        "faqs": {
+          "type": "array",
+          "description": "1 to 12 frequently asked questions and answers."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "configKey",
+        "eyebrow",
+        "headline",
+        "subtitle",
+        "ctaPrimaryLabel",
+        "ctaSecondaryLabel",
+        "highlightsTitle",
+        "highlightsSubtitle",
+        "modulesSectionTitle",
+        "modulesSectionSubtitle",
+        "guideSectionTitle",
+        "guideSectionSubtitle",
+        "faqSectionTitle",
+        "bottomCtaTitle",
+        "bottomCtaSubtitle",
+        "supportPhone",
+        "supportWhatsApp",
+        "supportEmail",
+        "demoNote",
+        "madeInLabel",
+        "socialFacebook",
+        "socialInstagram",
+        "socialLinkedIn",
+        "socialX",
+        "modules",
+        "steps",
+        "faqs",
+        "updatedAt"
+      ]
+    },
+    "PublicStoreChat": {
+      "title": "Public Store Live Support Chat Thread",
+      "description": "Real-time customer-to-storekeeper support chat thread scoped to a store and verified customer UID.",
+      "type": "object",
+      "properties": {
+        "chatId": {
+          "type": "string",
+          "description": "Canonical chat thread ID matching customerUid.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storeSlug": {
+          "type": "string",
+          "description": "Target store slug.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "storeName": {
+          "type": "string",
+          "description": "Store display name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "customerUid": {
+          "type": "string",
+          "description": "Verified Firebase Auth UID of the customer.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Customer display name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "customerEmail": {
+          "type": "string",
+          "description": "Customer email.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "customerPhone": {
+          "type": "string",
+          "description": "Customer mobile number.",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "orderNo": {
+          "type": "string",
+          "description": "Optional latest order number referenced in chat.",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "lastMessage": {
+          "type": "string",
+          "description": "Latest message preview text.",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "lastSender": {
+          "type": "string",
+          "description": "Role of last message sender.",
+          "enum": ["customer", "owner"]
+        },
+        "unreadByOwner": {
+          "type": "integer",
+          "description": "Unread message count for storekeeper."
+        },
+        "unreadByCustomer": {
+          "type": "integer",
+          "description": "Unread message count for customer."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "chatId",
+        "storeSlug",
+        "storeName",
+        "customerUid",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "orderNo",
+        "lastMessage",
+        "lastSender",
+        "unreadByOwner",
+        "unreadByCustomer",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicStoreChatMessage": {
+      "title": "Public Store Live Support Chat Message",
+      "description": "Immutable live chat message between customer and storekeeper.",
+      "type": "object",
+      "properties": {
+        "msgId": {
+          "type": "string",
+          "description": "Message document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chatId": {
+          "type": "string",
+          "description": "Parent chat thread ID.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "storeSlug": {
+          "type": "string",
+          "description": "Parent store slug.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "senderUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of sender.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "senderRole": {
+          "type": "string",
+          "description": "Sender role.",
+          "enum": ["customer", "owner"]
+        },
+        "senderName": {
+          "type": "string",
+          "description": "Display name of sender.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "text": {
+          "type": "string",
+          "description": "Message body text.",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "orderNo": {
+          "type": "string",
+          "description": "Optional order number tag.",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "sentAt": {
+          "type": "string",
+          "description": "Display time string.",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "msgId",
+        "chatId",
+        "storeSlug",
+        "senderUid",
+        "senderRole",
+        "senderName",
+        "text",
+        "orderNo",
+        "sentAt",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/licenses/{licenseId}": {
+      "schema": {
+        "$ref": "#/entities/CustomerLicense"
+      },
+      "description": "Customer software licenses keyed by deterministic license ID and managed exclusively by owner admin."
+    },
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserSessionRecord"
+      },
+      "description": "Verified signed-in user records isolated per UID."
+    },
+    "/demos/{userId}": {
+      "schema": {
+        "$ref": "#/entities/DemoTrialRecord"
+      },
+      "description": "Server-timestamped 3-day or 7-day trial records isolated per user UID."
+    },
+    "/appConfig/{configId}": {
+      "schema": {
+        "$ref": "#/entities/LicensingSupportConfig"
+      },
+      "description": "Public vendor activation contact, market landing page sliders, and editable software marketing & customer guide configuration managed by owner admin."
+    },
+    "/publicDirectory/{docId}": {
+      "schema": {
+        "$ref": "#/entities/PrimaryStorePointer"
+      },
+      "description": "Public non-PII pointer to the featured Online Store displayed on the software login page."
+    },
+    "/workspaces/{userId}": {
+      "schema": {
+        "$ref": "#/entities/WorkspaceSnapshot"
+      },
+      "description": "Auto-saved cloud workspace snapshot isolated strictly to the owning Firebase user UID, readable by verified staff emails authorized by owner."
+    },
+    "/workspaces/{userId}/staffEvents/{eventId}": {
+      "schema": {
+        "$ref": "#/entities/StaffSyncEvent"
+      },
+      "description": "Incremental data changes written by authorized staff users and merged into Main Owner workspace."
+    },
+    "/staffLinks/{linkId}": {
+      "schema": {
+        "$ref": "#/entities/StaffLink"
+      },
+      "description": "Cross-device bindings mapping staff Google emails to a Main Owner workspace and role/firm/business permissions."
+    },
+    "/publicStores/{storeSlug}": {
+      "schema": {
+        "$ref": "#/entities/PublicStoreDoc"
+      },
+      "description": "Public storefront metadata, delivery charge configuration, and shop info accessible directly via /store/{storeSlug}."
+    },
+    "/publicStores/{storeSlug}/items/{itemId}": {
+      "schema": {
+        "$ref": "#/entities/PublicStoreItem"
+      },
+      "description": "Public catalog items published to the storefront."
+    },
+    "/publicStores/{storeSlug}/notifications/{notifId}": {
+      "schema": {
+        "$ref": "#/entities/PublicStoreNotification"
+      },
+      "description": "New product announcements visible to customers and followers visiting the storefront."
+    },
+    "/publicStores/{storeSlug}/orders/{orderId}": {
+      "schema": {
+        "$ref": "#/entities/PublicStoreOrder"
+      },
+      "description": "Incoming customer orders created from the public storefront (customer PII readable only by store owner)."
+    },
+    "/publicStores/{storeSlug}/followers/{followerId}": {
+      "schema": {
+        "$ref": "#/entities/PublicStoreFollower"
+      },
+      "description": "Customer followers subscribed to store product alerts (follower PII readable only by store owner)."
+    },
+    "/publicStores/{storeSlug}/chats/{chatId}": {
+      "schema": {
+        "$ref": "#/entities/PublicStoreChat"
+      },
+      "description": "Live customer-to-storekeeper support chat threads (accessible only to store owner and the specific customer)."
+    },
+    "/publicStores/{storeSlug}/chats/{chatId}/messages/{msgId}": {
+      "schema": {
+        "$ref": "#/entities/PublicStoreChatMessage"
+      },
+      "description": "Real-time messages within a customer-to-storekeeper support chat thread."
+    },
+    "/marketCustomers/{customerId}": {
+      "schema": {
+        "$ref": "#/entities/MarketCustomer"
+      },
+      "description": "Google-authenticated MBS Market customers (Name, Email, Mobile) and Wholesale/Reseller IDs viewable and managed by Main Owner."
+    },
+    "/publicStores/{storeSlug}/aiChatSessions/{sessionId}": {
+      "schema": {
+        "title": "AI Sales Agent Chat Session",
+        "type": "object"
+      },
+      "description": "Persistent website AI chatbot conversation sessions (customer name/email/phone, timestamps, order lookup flag) readable and deletable only by store owner."
+    },
+    "/publicStores/{storeSlug}/aiChatSessions/{sessionId}/messages/{msgId}": {
+      "schema": {
+        "title": "AI Sales Agent Chat Message",
+        "type": "object"
+      },
+      "description": "Individual user and AI assistant messages (text, voice notes, image/document attachments, transcripts) stored inside an AI Sales Agent session."
+    },
+    "/publicStores/{storeSlug}/settings/{settingId}": {
+      "schema": {
+        "title": "Public Store Settings",
+        "type": "object"
+      },
+      "description": "Storefront public configuration such as bankTransfer settings (bank name, account title, account number, IBAN, instructions) readable at checkout and writable only by the store owner."
+    },
+    "/publicStores/{storeSlug}/bankTransfers/{transferId}": {
+      "schema": {
+        "title": "Bank Transfer Proof Submission",
+        "type": "object"
+      },
+      "description": "Customer bank transfer screenshots, payment notes, and linked order numbers/IDs submitted at checkout. Readable, verifiable, and deletable only by the store owner."
+    }
+  }
+}

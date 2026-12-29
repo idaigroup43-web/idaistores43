@@ -1,0 +1,748 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Neutral Surfaces — warm boutique neutrals aligned to IDAI STORES 43 */
+  --app-canvas: #f5f5f0;
+  --app-surface: #ffffff;
+  --app-surface-muted: #f8f8f4;
+  --app-border: #dfe2d7;
+  --app-text: #1f2419;
+  --app-text-muted: #58604d;
+
+  /* Charcoal-Olive Topbar matching IDAI logo ink */
+  --app-topbar: #1e2319;
+  --app-sidebar: #ffffff;
+  --app-sidebar-hover: #f3f6ee;
+  --app-sidebar-active: #eef4e4;
+  --app-sidebar-footer: #f8f8f4;
+  --app-sidebar-footer-hover: #edf2e5;
+
+  /* Primary Brand Olive Green (#6A8D39) + Golden Mustard (#DDA93A) */
+  --app-primary: #6a8d39;
+  --app-primary-hover: #58772e;
+  --app-primary-deep: #3d5220;
+  --app-primary-soft: #f3f7ec;
+  --app-primary-tint: #e4eed4;
+  --app-primary-ring: rgba(106, 141, 57, 0.28);
+  --app-gold: #dda93a;
+
+  /* Semantic States */
+  --app-success: #5a8230;
+  --app-warning: #c88e1f;
+  --app-danger: #dc2626;
+}
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Map indigo & emerald scales to cohesive IDAI STORES 43 Brand Olive Green */
+  --color-indigo-50: #f3f7ec;
+  --color-indigo-100: #e4eed4;
+  --color-indigo-200: #cbdcb0;
+  --color-indigo-300: #a5c17b;
+  --color-indigo-400: #83a752;
+  --color-indigo-500: #759a43;
+  --color-indigo-600: #6a8d39;
+  --color-indigo-700: #56742d;
+  --color-indigo-800: #455d24;
+  --color-indigo-900: #36491d;
+  --color-indigo-950: #1e2810;
+
+  --color-emerald-50: #f3f7ec;
+  --color-emerald-100: #e4eed4;
+  --color-emerald-200: #cbdcb0;
+  --color-emerald-300: #a5c17b;
+  --color-emerald-400: #83a752;
+  --color-emerald-500: #759a43;
+  --color-emerald-600: #6a8d39;
+  --color-emerald-700: #56742d;
+  --color-emerald-800: #455d24;
+  --color-emerald-900: #36491d;
+  --color-emerald-950: #1e2810;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--app-canvas);
+    color: var(--app-text);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition:
+      background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--app-primary);
+    outline-offset: 1px;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c8cec0;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #9fa892;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
+
+@keyframes idai-border-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes idai-page-fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.idai-cat-ring {
+  background: conic-gradient(
+    from 0deg,
+    #6a8d39 0deg,
+    #dda93a 95deg,
+    #8fb05e 190deg,
+    #c9962b 275deg,
+    #6a8d39 360deg
+  );
+  animation: idai-border-spin 7s linear infinite;
+  will-change: transform;
+}
+
+.idai-cat-ring-wrap:hover .idai-cat-ring {
+  animation-duration: 2.8s;
+}
+
+.idai-page-enter {
+  animation: idai-page-fade 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes idai-badge-pop {
+  0% {
+    transform: scale(0.75);
+  }
+  55% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes idai-cta-shine {
+  from {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  to {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+@keyframes idai-reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .idai-cat-ring,
+  .idai-page-enter,
+  .idai-float-slow,
+  .idai-card-lift,
+  .idai-badge-pop,
+  .idai-reveal-up,
+  .idai-cta-shimmer::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes idai-float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.idai-float-slow {
+  animation: idai-float-slow 5s ease-in-out infinite;
+}
+
+.idai-card-lift {
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.idai-card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px -14px rgba(61, 82, 32, 0.24), 0 4px 10px -6px rgba(221, 169, 58, 0.22);
+  border-color: rgba(106, 141, 57, 0.38);
+}
+
+.idai-card-lift:active {
+  transform: translateY(-1px) scale(0.992);
+}
+
+.idai-card-lift img {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.idai-card-lift:hover img {
+  transform: scale(1.045);
+}
+
+.idai-store-root button:not(:disabled) {
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.idai-store-root button:active:not(:disabled) {
+  transform: scale(0.965);
+}
+
+.idai-badge-pop {
+  animation: idai-badge-pop 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.idai-reveal-up {
+  animation: idai-reveal-up 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.idai-cta-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.idai-cta-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    rgba(221, 169, 58, 0.22),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.idai-cta-shimmer:hover::after {
+  animation: idai-cta-shine 780ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Rich text rendering inside product descriptions */
+.idai-prose p {
+  margin-bottom: 0.5rem;
+}
+.idai-prose p:last-child {
+  margin-bottom: 0;
+}
+.idai-prose ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin: 0.45rem 0;
+}
+.idai-prose ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+  margin: 0.45rem 0;
+}
+.idai-prose li {
+  margin-bottom: 0.25rem;
+}
+.idai-prose mark {
+  background-color: #fde68a;
+  color: #1c1c1a;
+  padding: 0 0.2rem;
+  border-radius: 0.2rem;
+}
+.idai-dark .idai-prose mark {
+  background-color: #b48a28;
+  color: #ffffff;
+}
+
+/* ───────── WEBSITE LIGHT MODE SAFETY (Always crisp, never touched by CMS dark mode) ───────── */
+.idai-store-root {
+  color-scheme: light;
+}
+
+/* ───────── WEBSITE DARK MODE (per-browser toggle, crisp contrast everywhere) ───────── */
+.idai-store-root.idai-dark {
+  color-scheme: dark;
+  background-color: #131511 !important;
+  color: #f3f1ea !important;
+}
+
+.idai-store-root.idai-dark header {
+  background-color: rgba(20, 22, 17, 0.96) !important;
+  border-color: #2f3429 !important;
+}
+
+.idai-store-root.idai-dark header nav button,
+.idai-store-root.idai-dark header a {
+  color: #e8e5dc !important;
+}
+
+.idai-store-root.idai-dark header nav button:hover {
+  color: #dda93a !important;
+}
+
+.idai-store-root.idai-dark .bg-white,
+.idai-store-root.idai-dark .bg-white\/95,
+.idai-store-root.idai-dark .bg-white\/85 {
+  background-color: #1b1e18 !important;
+}
+
+.idai-store-root.idai-dark .bg-\[\#faf9f5\],
+.idai-store-root.idai-dark .bg-\[\#faf9f6\],
+.idai-store-root.idai-dark .bg-\[\#f8f9f5\],
+.idai-store-root.idai-dark .bg-\[\#f8f7f3\],
+.idai-store-root.idai-dark .bg-\[\#f4f2ec\],
+.idai-store-root.idai-dark .bg-\[\#efede6\] {
+  background-color: #171a14 !important;
+}
+
+.idai-store-root.idai-dark .bg-\[\#f4f7ee\],
+.idai-store-root.idai-dark .bg-\[\#f1f4ea\] {
+  background-color: #242b1d !important;
+}
+
+.idai-store-root.idai-dark .bg-\[\#ebeae3\] {
+  background-color: #252820 !important;
+}
+
+.idai-store-root.idai-dark .text-\[\#191d14\],
+.idai-store-root.idai-dark .text-\[\#1d2118\],
+.idai-store-root.idai-dark .text-\[\#1f2419\],
+.idai-store-root.idai-dark .text-\[\#22251d\],
+.idai-store-root.idai-dark .text-\[\#2c3125\],
+.idai-store-root.idai-dark .text-\[\#383d32\],
+.idai-store-root.idai-dark .text-\[\#3a3f34\],
+.idai-store-root.idai-dark .text-\[\#3c4234\],
+.idai-store-root.idai-dark .text-stone-900,
+.idai-store-root.idai-dark .text-stone-800,
+.idai-store-root.idai-dark .text-stone-700,
+.idai-store-root.idai-dark .text-slate-900,
+.idai-store-root.idai-dark .text-slate-800 {
+  color: #f3f1ea !important;
+}
+
+.idai-store-root.idai-dark .text-\[\#5f6358\],
+.idai-store-root.idai-dark .text-\[\#606459\],
+.idai-store-root.idai-dark .text-\[\#54584e\],
+.idai-store-root.idai-dark .text-\[\#8c8a80\],
+.idai-store-root.idai-dark .text-stone-600,
+.idai-store-root.idai-dark .text-stone-500,
+.idai-store-root.idai-dark .text-slate-600,
+.idai-store-root.idai-dark .text-slate-500 {
+  color: #b8b6aa !important;
+}
+
+.idai-store-root.idai-dark .text-\[\#3f5522\],
+.idai-store-root.idai-dark .text-\[\#5c7b33\],
+.idai-store-root.idai-dark .text-\[\#5e7a2b\] {
+  color: #a9ce76 !important;
+}
+
+.idai-store-root.idai-dark .border-\[\#ecebe6\],
+.idai-store-root.idai-dark .border-\[\#eceae2\],
+.idai-store-root.idai-dark .border-\[\#e7e5dc\],
+.idai-store-root.idai-dark .border-\[\#e6e2d6\],
+.idai-store-root.idai-dark .border-\[\#dfd8c8\],
+.idai-store-root.idai-dark .border-\[\#d6d0c0\],
+.idai-store-root.idai-dark .border-\[\#f0eee6\],
+.idai-store-root.idai-dark .border-stone-200,
+.idai-store-root.idai-dark .border-stone-300,
+.idai-store-root.idai-dark .border-slate-200,
+.idai-store-root.idai-dark .border-slate-100 {
+  border-color: #32372c !important;
+}
+
+.idai-store-root.idai-dark input:not([type='checkbox']):not([type='radio']),
+.idai-store-root.idai-dark select,
+.idai-store-root.idai-dark textarea {
+  background-color: #141712 !important;
+  border-color: #3b4133 !important;
+  color: #f3f1ea !important;
+}
+
+.idai-store-root.idai-dark input::placeholder,
+.idai-store-root.idai-dark textarea::placeholder {
+  color: #939287 !important;
+}
+
+.idai-store-root.idai-dark .idai-cat-ring-wrap .bg-white {
+  background-color: #1b1e18 !important;
+}
+
+.idai-store-root.idai-dark .idai-brand-badge {
+  background-color: #ffffff !important;
+}
+
+.idai-store-root.idai-dark .hover\:bg-\[\#f4f7ee\]:hover {
+  background-color: #283121 !important;
+}
+
+.idai-store-root.idai-dark .bg-amber-50 {
+  background-color: rgba(221, 169, 58, 0.16) !important;
+  border-color: rgba(221, 169, 58, 0.4) !important;
+  color: #fde68a !important;
+}
+
+/* ───────── CMS DARK MODE (warm charcoal-olive, strictly isolated from website preview) ───────── */
+html.cms-dark:not(:has(.idai-store-root)) {
+  --app-canvas: #121510;
+  --app-surface: #1a1e16;
+  --app-surface-muted: #1f241b;
+  --app-border: #31382a;
+  --app-text: #f2f1ea;
+  --app-text-muted: #aeb4a2;
+  --app-sidebar: #161a13;
+  --app-sidebar-hover: #21261c;
+  --app-sidebar-active: #27321b;
+  --app-sidebar-footer: #1a1f16;
+  --app-sidebar-footer-hover: #232a1d;
+  color-scheme: dark;
+  background-color: #121510 !important;
+  color: #f2f1ea !important;
+}
+
+html.cms-dark:not(:has(.idai-store-root)) body {
+  background-color: #121510 !important;
+  color: #f2f1ea !important;
+}
+
+html.cms-dark:not(:has(.idai-store-root)) .bg-white,
+html.cms-dark:not(:has(.idai-store-root)) .bg-white\/95,
+html.cms-dark:not(:has(.idai-store-root)) .bg-white\/90 {
+  background-color: #1a1e16 !important;
+}
+
+html.cms-dark:not(:has(.idai-store-root)) .bg-slate-50,
+html.cms-dark:not(:has(.idai-store-root)) .bg-slate-50\/70,
+html.cms-dark:not(:has(.idai-store-root)) .bg-slate-50\/50,
+html.cms-dark:not(:has(.idai-store-root)) .bg-slate-50\/40,
+html.cms-dark:not(:has(.idai-store-root)) .bg-slate-100,
+html.cms-dark:not(:has(.idai-store-root)) .bg-\[\#f2f5f3\],
+html.cms-dark:not(:has(.idai-store-root)) .bg-\[\#f5f5f0\],
+html.cms-dark:not(:has(.idai-store-root)) .bg-\[\#f7faf8\] {
+  background-color: #20251b !important;
+}
+
+html.cms-dark:not(:has(.idai-store-root)) .bg-slate-200 {
+  background-color: #2b3224 !important;
+}
+
+html.cms-dark:not(:has(.idai-store-root)) .bg-indigo-50,
+html.cms-dark:not(:has(.idai-store-root)) .bg-indigo-50\/80,
+html.cms-dark:not(:has(.idai-store-root)) .bg-indigo-50\/70,
+html.cms-dark:not(:has(.idai-store-root)) .bg-indigo-50\/60,
+html.cms-dark:not(:has(.idai-store-root)) .bg-emerald-50 {
+  background-color: #26311b !important;
+}
+
+html.cms-dark:not(:has(.idai-store-root)) .bg-amber-50 {
+  background-color: #302614 !important;
+}
+
+html.cms-dark:not(:has(.idai-store-root)) .bg-red-50,
+html.cms-dark:not(:has(.idai-store-root)) .bg-rose-50 {
+  background-color: #321b1d !important;
+}
+
+html.cms-dark:not(:has(.idai-store-root)) .text-slate-900,
+html.cms-dark:not(:has(.idai-store-root)) .text-slate-800,
+html.cms-dark:not(:has(.idai-store-root)) .text-slate-700,
+html.cms-dark:not(:has(.idai-store-root)) .text-gray-900,
+html.cms-dark:not(:has(.idai-store-root)) .text-gray-800 {
+  color: #f2f1ea !important;
+}
+
+html.cms-dark:not(:has(.idai-store-root)) .text-slate-600,
+html.cms-dark:not(:has(.idai-store-root)) .text-slate-500,
+html.cms-dark:not(:has(.idai-store-root)) .text-slate-400,
+html.cms-dark:not(:has(.idai-store-root)) .text-gray-600,
+html.cms-dark:not(:has(.idai-store-root)) .text-gray-500 {
+  color: #b1b6a5 !important;
+}
+
+html.cms-dark:not(:has(.idai-store-root)) .text-emerald-800,
+html.cms-dark:not(:has(.idai-store-root)) .text-emerald-700,
+html.cms-dark:not(:has(.idai-store-root)) .text-indigo-900,
+html.cms-dark:not(:has(.idai-store-root)) .text-indigo-700,
+html.cms-dark:not(:has(.idai-store-root)) .text-indigo-600 {
+  color: #b6d47d !important;
+}
+
+html.cms-dark:not(:has(.idai-store-root)) .text-amber-800,
+html.cms-dark:not(:has(.idai-store-root)) .text-amber-950 {
+  color: #f4cc6c !important;
+}
+
+html.cms-dark:not(:has(.idai-store-root)) .text-red-600,
+html.cms-dark:not(:has(.idai-store-root)) .text-rose-700 {
+  color: #fca5a5 !important;
+}
+
+html.cms-dark:not(:has(.idai-store-root)) .border-slate-300,
+html.cms-dark:not(:has(.idai-store-root)) .border-slate-200,
+html.cms-dark:not(:has(.idai-store-root)) .border-slate-100,
+html.cms-dark:not(:has(.idai-store-root)) .border-gray-200,
+html.cms-dark:not(:has(.idai-store-root)) .border-indigo-200,
+html.cms-dark:not(:has(.idai-store-root)) .border-indigo-100,
+html.cms-dark:not(:has(.idai-store-root)) .border-emerald-200,
+html.cms-dark:not(:has(.idai-store-root)) .divide-slate-100 > :not(:first-child),
+html.cms-dark:not(:has(.idai-store-root)) .divide-slate-200 > :not(:first-child) {
+  border-color: #31382a !important;
+}
+
+html.cms-dark:not(:has(.idai-store-root)) input:not([type='checkbox']):not([type='radio']),
+html.cms-dark:not(:has(.idai-store-root)) select,
+html.cms-dark:not(:has(.idai-store-root)) textarea {
+  background-color: #141711 !important;
+  border-color: #38412f !important;
+  color: #f2f1ea !important;
+}
+
+html.cms-dark:not(:has(.idai-store-root)) input::placeholder,
+html.cms-dark:not(:has(.idai-store-root)) textarea::placeholder {
+  color: #8b9180 !important;
+}
+
+html.cms-dark:not(:has(.idai-store-root)) tr:hover,
+html.cms-dark:not(:has(.idai-store-root)) .hover\:bg-slate-50:hover,
+html.cms-dark:not(:has(.idai-store-root)) .hover\:bg-slate-100:hover {
+  background-color: #242a1e !important;
+}
+
+html.cms-dark:not(:has(.idai-store-root)) .idai-prose mark {
+  background-color: #a16207 !important;
+  color: #ffffff !important;
+}
+
+/* ───────── AI CHATBOT & LIVE CHAT SMOOTH LIGHTWEIGHT ANIMATIONS ───────── */
+@keyframes idai-chat-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes idai-chat-exit {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+  }
+}
+
+@keyframes idai-msg-in-user {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) translateX(8px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) translateX(0) scale(1);
+  }
+}
+
+@keyframes idai-msg-in-ai {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) translateX(-8px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) translateX(0) scale(1);
+  }
+}
+
+@keyframes idai-typing-bounce {
+  0%, 60%, 100% {
+    transform: translateY(0) scale(0.92);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-5px) scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes idai-sparkle-pulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.14) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+@keyframes idai-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes idai-backdrop-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.idai-chat-window {
+  transform-origin: bottom right;
+  transition:
+    width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    top 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    right 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    bottom 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    left 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.idai-chat-enter {
+  animation: idai-chat-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.idai-chat-exit {
+  animation: idai-chat-exit 230ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
+}
+
+.idai-chat-backdrop-enter {
+  animation: idai-backdrop-in 240ms ease forwards;
+}
+
+.idai-chat-backdrop-exit {
+  animation: idai-backdrop-out 220ms ease forwards;
+}
+
+.idai-msg-user {
+  animation: idai-msg-in-user 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.idai-msg-ai {
+  animation: idai-msg-in-ai 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.idai-typing-dot {
+  animation: idai-typing-bounce 1.2s ease-in-out infinite;
+}
+
+.idai-typing-dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.idai-typing-dot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+.idai-sparkle-pulse {
+  animation: idai-sparkle-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .idai-chat-enter,
+  .idai-chat-exit,
+  .idai-msg-user,
+  .idai-msg-ai,
+  .idai-typing-dot,
+  .idai-sparkle-pulse,
+  .idai-chat-backdrop-enter,
+  .idai-chat-backdrop-exit {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
